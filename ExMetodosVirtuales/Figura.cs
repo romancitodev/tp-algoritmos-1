@@ -17,6 +17,8 @@ namespace Figuras
         { 
             
         }
+
+        public virtual float Area { get; }
     }
 
 
@@ -33,6 +35,8 @@ namespace Figuras
             this.ancho = ancho;
             this.alto = alto;
         }
+
+        public override float Area => ancho * alto;
 
         public override void Dibujar(Pen pen, Graphics graphics, int x, int y)
         {
@@ -62,7 +66,9 @@ namespace Figuras
 
     public class Circulo : Figura
     {
-        private int radio;
+        private float radio;
+
+        public override float Area => (float)(Math.PI * Math.Pow(radio, 2.0));
 
         // Constructor
         public Circulo(int radio)
