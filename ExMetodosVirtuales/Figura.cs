@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Security.Cryptography;
 
 namespace Figuras
@@ -17,8 +18,12 @@ namespace Figuras
         { 
             
         }
+        private readonly float area;
 
-        public virtual float Area { get; }
+        public virtual float GetArea()
+        {
+            return area;
+        }
     }
 
 
@@ -36,7 +41,10 @@ namespace Figuras
             this.alto = alto;
         }
 
-        public override float Area => ancho * alto;
+        public override float GetArea()
+        {
+            return ancho * alto;
+        }
 
         public override void Dibujar(Pen pen, Graphics graphics, int x, int y)
         {
@@ -68,7 +76,10 @@ namespace Figuras
     {
         private float radio;
 
-        public override float Area => (float)(Math.PI * Math.Pow(radio, 2.0));
+        public override float GetArea()
+        {
+            return (float)(Math.PI * Math.Pow(radio, 2.0));
+        }
 
         // Constructor
         public Circulo(int radio)
@@ -83,5 +94,56 @@ namespace Figuras
             pen.Color = Color;
             graphics.DrawEllipse(pen,x,y, radio, radio);
         }
+    }
+
+    public class Triangulo : Figura
+    {
+        private readonly float s1;
+        private readonly float s2;
+        private readonly float s3;
+
+        public Triangulo(float s1, float s2, float s3)
+        {
+            this.s1 = s1;
+            this.s2 = s2;
+            this.s3 = s3;
+            (int r, int g, int b) = RandomRgb();
+            this.Color = Color.FromArgb(r, g, b);
+        }
+
+        public override float GetArea()
+        {
+            float P = (this.s1 + this.s2 + this.s3) / 2f;
+            return (float)Math.Sqrt(P * (P - s1) * (P - s2) * (P - s3));
+        }
+
+        public override void Dibujar(Pen pen, Graphics graphics, int x, int y)
+        {
+            pen.Color = Color;
+
+            // cx = ( s2^2 + s1^2 + s3^2 ) / ( 2 * s1 ) Fórmula matemática
+            float cx = (float)((Math.Pow(s2, 2) + Math.Pow(s1, 2) - Math.Pow(s3, 2)) / (2 * s1));
+            float cy = (float)Math.Sqrt(Math.Pow(s2, 2) - Math.Pow(cx, 2));
+
+
+            PointF A = new PointF(x - s1 / 2, y + cy / 2);
+            PointF B = new PointF(x + s1 / 2, y + cy / 2);
+            PointF C = new PointF(x + (cx - s1 / 2), y - cy / 2);
+
+            PointF[] puntos = { A, B, C };
+            graphics.DrawPolygon(pen, puntos);
+        }
+    }
+
+    public class TrianguloIsosceles : Triangulo
+    {
+        public TrianguloIsosceles(float baseLado, float ladoIgual)
+            : base(baseLado, ladoIgual, ladoIgual) { }
+    }
+
+    public class TrianguloEquilatero : Triangulo
+    {
+        public TrianguloEquilatero(float ladoIgual)
+            : base(ladoIgual, ladoIgual, ladoIgual) { }
     }
 }

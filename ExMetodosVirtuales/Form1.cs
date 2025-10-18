@@ -17,6 +17,8 @@ namespace Figuras
             figuras.Add(new Circulo(60));
             figuras.Add(new Rectangulo(30, 50));
             figuras.Add(new Cuadrado(45));
+            figuras.Add(new TrianguloEquilatero(45f));
+            figuras.Add(new TrianguloIsosceles(20f, 45f));
 
         }
 
@@ -26,7 +28,7 @@ namespace Figuras
         /// <returns></returns>
         private List<Figura> SortBySize()
         {
-            return figuras.OrderBy(f => f.Area).Reverse().ToList();
+            return figuras.OrderBy(f => f.GetArea()).Reverse().ToList();
             
         }
 
