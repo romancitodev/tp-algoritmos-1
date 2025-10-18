@@ -1,10 +1,17 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Security.Cryptography;
 
 namespace Figuras
 {
     public class Figura
     {
+        public (int, int, int) RandomRgb()
+        {
+            return (rng.Next(0, 255), rng.Next(0, 255), rng.Next(0, 255));
+        } 
+        protected Random rng = new Random();
         protected Color Color { get; set; }
         public virtual void Dibujar(Pen pen, Graphics graphics, int x, int y)
         { 
@@ -21,7 +28,8 @@ namespace Figuras
         // Constructor
         public Rectangulo(int ancho, int alto) 
         {
-            this.Color = Color.Red;
+            (int r, int g, int b) = RandomRgb();
+            this.Color = Color.FromArgb(r, g, b);
             this.ancho = ancho;
             this.alto = alto;
         }
@@ -46,7 +54,8 @@ namespace Figuras
         // Constructor. Un cuadrado es un rectangulo con ancho = alto
         public Cuadrado(int lado) : base(lado,lado)
         {
-            this.Color = Color.Green;
+            (int r, int g, int b) = RandomRgb();
+            this.Color = Color.FromArgb(r, g, b);
         }
     }
 
@@ -59,7 +68,8 @@ namespace Figuras
         public Circulo(int radio)
         {
             this.radio = radio;
-            this.Color = Color.Blue;
+            (int r, int g, int b) = RandomRgb();
+            this.Color = Color.FromArgb(r, g, b);
         }
 
         public override void Dibujar(Pen pen, Graphics graphics, int x, int y)
